@@ -1,0 +1,39 @@
+<%- include('../partials/header.ejs') %>
+
+<h2>Danh sách Nhà cung cấp</h2>
+
+<a href="/suppliers/new" class="button-group a">Thêm Nhà cung cấp mới</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Tên</th>
+            <th>Địa chỉ</th>
+            <th>Điện thoại</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% if (suppliers.length > 0) { %>
+            <% suppliers.forEach(supplier => { %>
+                <tr>
+                    <td><%= supplier.name %></td>
+                    <td><%= supplier.address %></td>
+                    <td><%= supplier.phone %></td>
+                    <td>
+                        <a href="/suppliers/<%= supplier._id %>/edit" class="button-group edit">Sửa</a>
+                        <form action="/suppliers/<%= supplier._id %>?_method=DELETE" method="POST" style="display:inline;">
+                            <button type="submit" class="button-group delete" onclick="return confirm('Bạn có chắc chắn muốn xóa không?');">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }); %>
+        <% } else { %>
+            <tr>
+                <td colspan="4">Chưa có nhà cung cấp nào.</td>
+            </tr>
+        <% } %>
+    </tbody>
+</table>
+
+<%- include('../partials/footer.ejs') %>

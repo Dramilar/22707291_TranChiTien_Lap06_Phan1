@@ -1,0 +1,47 @@
+<%- include('../partials/header.ejs') %>
+
+<h2>Danh sách Sản phẩm</h2>
+
+<a href="/products/new" class="button-group a">Thêm Sản phẩm mới</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Nhà cung cấp</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% if (products.length > 0) { %>
+            <% products.forEach(product => { %>
+                <tr>
+                    <td><%= product.name %></td>
+                    <td><%= product.price %></td>
+                    <td><%= product.quantity %></td>
+                    <td>
+                        <% if (product.oid && product.oid.name) { %>
+                            <%= product.oid.name %>
+                        <% } else { %>
+                            Không rõ
+                        <% } %>
+                    </td>
+                    <td>
+                        <a href="/products/<%= product._id %>/edit" class="button-group edit">Sửa</a>
+                        <form action="/products/<%= product._id %>?_method=DELETE" method="POST" style="display:inline;">
+                            <button type="submit" class="button-group delete" onclick="return confirm('Bạn có chắc chắn muốn xóa không?');">Xóa</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }); %>
+        <% } else { %>
+            <tr>
+                <td colspan="5">Chưa có sản phẩm nào.</td>
+            </tr>
+        <% } %>
+    </tbody>
+</table>
+
+<%- include('../partials/footer.ejs') %>

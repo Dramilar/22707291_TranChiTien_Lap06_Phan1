@@ -1,0 +1,39 @@
+<%- include('../partials/header.ejs') %>
+
+<h2>Thêm Sản phẩm mới</h2>
+
+<form action="/products" method="POST">
+    <div class="form-group">
+        <label for="name">Tên:</label>
+        <input type="text" id="name" name="name" required value="">
+    </div>
+    <div class="form-group">
+        <label for="price">Giá:</label>
+        <input type="number" id="price" name="price" required value="">
+    </div>
+    <div class="form-group">
+        <label for="quantity">Số lượng:</label>
+        <input type="number" id="quantity" name="quantity" required value="">
+    </div>
+    <div class="form-group">
+        <label for="oid">Nhà cung cấp:</label>
+        <select id="oid" name="oid" required>
+            <option value="">-- Chọn Nhà cung cấp --</option>
+            <% if (suppliers && suppliers.length > 0) { %>
+                <% suppliers.forEach(supplier => { %>
+                    <option value="<%= supplier._id %>">
+                        <%= supplier.name %>
+                    </option>
+                <% }) %>
+            <% } else { %>
+                <option value="" disabled>Không có nhà cung cấp nào</option>
+            <% } %>
+        </select>
+    </div>
+    <div class="form-actions">
+        <button type="submit">Lưu</button>
+        <a href="/products" class="button-group a">Hủy</a>
+    </div>
+</form>
+
+<%- include('../partials/footer.ejs') %>
